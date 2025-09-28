@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B0_M3_001_Etre à l'aise avec l'orthographe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bleu-nuit: #0F172A;
+            --bleu-fonce: #1E293B;
+            --bleu-moyen: #334155;
+            --bleu-clair: #3b82f6;
+            --orange: #f97316;
+            --jaune: #eab308;
+            --rouge: #ef4444;
+            --creme: #F3EFEA;
+            --ecru: #E2E8F0;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bleu-nuit);
+            color: var(--ecru);
+        }
+        .infographic-card {
+            background-color: var(--bleu-fonce);
+            border: 1px solid var(--bleu-moyen);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease-in-out;
+        }
+        .infographic-header {
+            cursor: pointer;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 1.5rem;
+        }
+        .infographic-header:hover {
+            background-color: var(--bleu-moyen);
+        }
+        .infographic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding: 0 1.5rem;
+        }
+        .infographic-content.open {
+           padding-bottom: 1.5rem;
+        }
+        .icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .icon.open {
+            transform: rotate(180deg);
+        }
+        .rule-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        .rule-box {
+            background-color: var(--bleu-nuit);
+            padding: 1.25rem;
+            border-radius: 1rem;
+            margin-top: 1rem;
+            border-left: 4px solid;
+        }
+        .border-blue { border-color: var(--bleu-clair); }
+        .text-blue { color: var(--bleu-clair); }
+        .border-orange { border-color: var(--orange); }
+        .text-orange { color: var(--orange); }
+        .border-yellow { border-color: var(--jaune); }
+        .text-yellow { color: var(--jaune); }
+        .border-red { border-color: var(--rouge); }
+        .text-red { color: var(--rouge); }
+
+        .formula {
+            font-family: monospace;
+            background-color: var(--bleu-moyen);
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.9em;
+            color: var(--creme);
+        }
+        .interactive-tab {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            background-color: var(--bleu-moyen);
+            color: #cbd5e1;
+            border: 1px solid var(--bleu-moyen);
+        }
+        .interactive-tab:hover {
+            background-color: #475569;
+        }
+        .interactive-tab.active {
+            color: white;
+            border-color: currentColor;
+        }
+        .tab-panel {
+            display: none;
+            margin-top: 1.5rem;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .tab-panel.active {
+            display: block;
+        }
+        .quiz-question {
+            background-color: var(--bleu-nuit);
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .quiz-options label {
+            display: block;
+            background-color: var(--bleu-fonce);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .quiz-options label:hover {
+            border-color: #475569;
+        }
+        .quiz-feedback {
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: none;
+        }
+        .feedback-correct { background-color: #22c55e20; color: #22c55e; display: block; }
+        .feedback-incorrect { background-color: #ef444420; color: #ef4444; display: block; }
+        
+        .action-button {
+            color: white;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .atelier-input {
+            background-color: var(--bleu-moyen);
+            border: 1px solid #475569;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            color: var(--creme);
+        }
+        .atelier-input::placeholder { color: #94a3b8; }
+        .correct-answer { color: #22c55e; font-weight: bold; }
+        .incorrect-answer { color: #ef4444; text-decoration: line-through; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-white">Être à l'aise avec l'orthographe</h1>
+            <p class="text-lg text-slate-400 mt-2">Votre guide interactif pour une maîtrise approfondie</p>
+        </header>
+
+        <div class="space-y-6">
+
+            <!-- Section 1: L'accord du Participe Passé -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🎯</div>
+                        <h2 class="text-xl font-semibold text-blue-400">Le redoutable accord du Participe Passé</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                    <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: var(--bleu-clair); border-color: var(--bleu-clair);" onclick="showPanel(event, 'pp-regles')">Règles & Astuces</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'pp-atelier')">Atelier Pratique</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'pp-quiz')">Quiz de Maîtrise</button>
+                    </div>
+
+                    <div id="pp-regles" class="tab-panel active">
+                        <div class="rule-box border-blue">
+                            <h3 class="rule-title text-blue-300">Avec l'auxiliaire ÊTRE</h3>
+                            <p class="text-slate-300">Le plus simple : on accorde toujours le participe passé avec le <span class="font-bold">sujet</span>. Toujours. Vraiment toujours.</p>
+                            <p class="mt-2"><span class="formula">Elle est parti<span class="text-green-400">e</span>.</span> <span class="formula">Ils sont venu<span class="text-green-400">s</span>.</span></p>
+                        </div>
+                        <div class="rule-box border-blue">
+                            <h3 class="rule-title text-blue-300">Avec l'auxiliaire AVOIR</h3>
+                            <p class="text-slate-300">La règle du fameux "COD" : on n'accorde jamais avec le sujet. On accorde avec le <span class="font-bold">Complément d'Objet Direct (COD)</span> SEULEMENT s'il est placé <span class="font-bold text-yellow-300">AVANT</span> le verbe.</p>
+                            <p class="mt-2">➡️ Astuce : Posez la question "qui ?" ou "quoi ?" après le verbe. Si la réponse est avant, on accorde !</p>
+                            <p class="mt-2"><span class="formula">J'ai mangé <span class="text-orange-400">des pommes</span>.</span> (COD après -> pas d'accord)</p>
+                            <p class="mt-2"><span class="formula"><span class="text-orange-400">Les pommes</span> que j'ai mangé<span class="text-green-400">es</span>.</span> (COD "que" mis pour "pommes" avant -> accord)</p>
+                        </div>
+                         <div class="rule-box border-blue">
+                            <h3 class="rule-title text-blue-300">Cas Particuliers & Pièges 😈</h3>
+                             <ul class="list-disc list-inside text-slate-300 space-y-2 mt-2">
+                                <li><strong>Verbes pronominaux (se laver, se parler...)</strong> : C'est un faux ami de "être". On applique la règle de l'auxiliaire AVOIR ! <span class="formula">Elle s'est lavé<span class="text-green-400">e</span></span> (elle a lavé qui ? s' -> elle-même, COD avant) mais <span class="formula">Elle s'est lavé les mains</span> (elle a lavé quoi ? les mains, COD après).</li>
+                                <li><strong>FAIT + infinitif</strong> : Toujours <span class="font-bold">invariable</span>. <span class="formula">Les chansons que j'ai fait enregistrer.</span></li>
+                                <li><strong>Participe passé suivi d'un infinitif</strong> : On accorde si le COD avant fait l'action de l'infinitif. <span class="formula">La chanteuse que j'ai entend<span class="text-green-400">ue</span> chanter.</span> (C'est la chanteuse qui chante).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="pp-atelier" class="tab-panel">
+                         <h3 class="text-lg font-semibold text-slate-200">Accordez correctement !</h3>
+                         <p class="text-slate-400 text-sm">Complétez le participe passé avec la bonne terminaison (e, s, es) ou laissez-le vide si invariable.</p>
+                         <div id="atelier-pp-container" class="mt-4 space-y-3">
+                            <div class="flex items-center space-x-2"><span>1. Les fleurs que tu m'as offert</span><input type="text" class="atelier-input w-12 text-center" data-answer="es"><span class="result-feedback">sont magnifiques.</span></div>
+                            <div class="flex items-center space-x-2"><span>2. Elle s'est souvenu</span><input type="text" class="atelier-input w-12 text-center" data-answer="e"><span class="result-feedback">de son enfance.</span></div>
+                            <div class="flex items-center space-x-2"><span>3. La pièce que j'ai vu</span><input type="text" class="atelier-input w-12 text-center" data-answer="e"><span class="result-feedback">jouer était captivante.</span></div>
+                            <div class="flex items-center space-x-2"><span>4. Des efforts, il en a fait</span><input type="text" class="atelier-input w-12 text-center" data-answer=""><span class="result-feedback">. (Attention au pronom "en" !)</span></div>
+                         </div>
+                         <button class="action-button mt-4 bg-blue-500 hover:bg-blue-400" onclick="checkAtelier('atelier-pp-container')">Corriger l'atelier</button>
+                    </div>
+
+                    <div id="pp-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. "La décision qu'il a ___ était la bonne."</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-pp" value="a"> pris</label>
+                                <label><input type="radio" name="q1-pp" value="b"> prise</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>2. "Elles se sont ___ une belle histoire."</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-pp" value="a"> raconté</label>
+                                <label><input type="radio" name="q2-pp" value="b"> racontées</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>3. "Les pommes de terre que j'ai ___ éplucher sont sur la table."</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-pp" value="a"> fait</label>
+                                <label><input type="radio" name="q3-pp" value="b"> faites</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-blue-500 hover:bg-blue-400" onclick="checkQuiz(this, [{'name': 'q1-pp', 'answer': 'b'},{'name': 'q2-pp', 'answer': 'a'},{'name': 'q3-pp', 'answer': 'a'}])">Vérifier</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Les Homophones Grammaticaux -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">🤔</div>
+                        <h2 class="text-xl font-semibold text-orange-400">Les Homophones Grammaticaux</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                     <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: var(--orange); border-color: var(--orange);" onclick="showPanel(event, 'homo-regles')">Astuces de Pro</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'homo-atelier')">Atelier Pratique</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'homo-quiz')">Quiz de Maîtrise</button>
+                    </div>
+                    
+                    <div id="homo-regles" class="tab-panel active">
+                        <p class="text-slate-300">Ne tombez plus dans le panneau ! Voici des techniques de remplacement infaillibles.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                            <div class="rule-box border-orange">
+                                <h3 class="rule-title text-orange-300">a / à</h3>
+                                <p class="text-slate-300"><span class="font-bold">a</span> (verbe avoir) peut être remplacé par <span class="formula">avait</span>.</p>
+                                <p class="text-slate-300"><span class="font-bold">à</span> (préposition) ne peut pas.</p>
+                            </div>
+                            <div class="rule-box border-orange">
+                                <h3 class="rule-title text-orange-300">son / sont</h3>
+                                <p class="text-slate-300"><span class="font-bold">son</span> (possessif) peut être remplacé par <span class="formula">mon</span> ou <span class="formula">ton</span>.</p>
+                                <p class="text-slate-300"><span class="font-bold">sont</span> (verbe être) peut être remplacé par <span class="formula">étaient</span>.</p>
+                            </div>
+                             <div class="rule-box border-orange">
+                                <h3 class="rule-title text-orange-300">ces / ses</h3>
+                                <p class="text-slate-300"><span class="font-bold">ces</span> (démonstratif) peut être remplacé par <span class="formula">ceux-là</span>.</p>
+                                <p class="text-slate-300"><span class="font-bold">ses</span> (possessif) peut être remplacé par <span class="formula">les siens</span>.</p>
+                            </div>
+                            <div class="rule-box border-orange">
+                                <h3 class="rule-title text-orange-300">ou / où</h3>
+                                <p class="text-slate-300"><span class="font-bold">ou</span> (conjonction) peut être remplacé par <span class="formula">ou bien</span>.</p>
+                                <p class="text-slate-300"><span class="font-bold">où</span> (pronom) indique le lieu ou le temps.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div id="homo-atelier" class="tab-panel">
+                        <h3 class="text-lg font-semibold text-slate-200">Complétez le texte</h3>
+                        <p class="text-slate-400 text-sm">Écrivez le bon homophone dans chaque case.</p>
+                        <div id="atelier-homo-container" class="mt-4 p-4 bg-slate-800 rounded-lg space-y-2">
+                           <p>Paul <input type="text" class="atelier-input w-12 text-center" data-answer="a"> préparé <input type="text" class="atelier-input w-12 text-center" data-answer="ses"> affaires pour aller <input type="text" class="atelier-input w-12 text-center" data-answer="à"> la piscine. <input type="text" class="atelier-input w-12 text-center" data-answer="Ces"> jours-ci, <input type="text" class="atelier-input w-12 text-center" data-answer="son"> moral et le mien <input type="text" class="atelier-input w-12 text-center" data-answer="sont"> au beau fixe ! Il ne sait pas s'il prendra le bus <input type="text" class="atelier-input w-12 text-center" data-answer="ou"> le métro, tout dépendra du lieu <input type="text" class="atelier-input w-12 text-center" data-answer="où"> ils se retrouveront.</p>
+                        </div>
+                        <button class="action-button mt-4 bg-orange-500 hover:bg-orange-400" onclick="checkAtelier('atelier-homo-container')">Corriger l'atelier</button>
+                    </div>
+                    <div id="homo-quiz" class="tab-panel">
+                       <div class="quiz-question">
+                            <p>1. Complétez : "Je ne sais pas ___ il est parti, ___ ce qui est sûr, c'est qu'il ___ oublié ___ clés."</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-homo" value="a"> ou / ce / a / ses</label>
+                                <label><input type="radio" name="q1-homo" value="b"> où / ce / a / ses</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>2. "___ parents ___ fiers de ___ fils."</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-homo" value="a"> Ces / sont / son</label>
+                                <label><input type="radio" name="q2-homo" value="b"> Ses / son / sont</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-orange-500 hover:bg-orange-400" onclick="checkQuiz(this, [{'name': 'q1-homo', 'answer': 'b'},{'name': 'q2-homo', 'answer': 'a'}])">Vérifier</button>
+                    </div>
+                </div>
+            </div>
+            
+             <!-- Section 3: Pluriel des noms -->
+            <div class="infographic-card">
+                <div class="infographic-header" onclick="toggleSection(this)">
+                    <div class="flex items-center space-x-4">
+                        <div class="text-3xl">📚</div>
+                        <h2 class="text-xl font-semibold text-yellow-400">Les Pluriels Complexes (Noms & Adjectifs)</h2>
+                    </div>
+                    <svg class="icon w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div class="infographic-content">
+                     <div class="mt-4 space-x-2">
+                        <button class="interactive-tab active" style="background-color: var(--jaune); border-color: var(--jaune);" onclick="showPanel(event, 'pluriel-regles')">Règles & Exceptions</button>
+                        <button class="interactive-tab" onclick="showPanel(event, 'pluriel-quiz')">Quiz de Maîtrise</button>
+                    </div>
+                    
+                    <div id="pluriel-regles" class="tab-panel active">
+                        <p class="text-slate-300">Au-delà du simple "-s", le pluriel français est riche en exceptions qu'il faut connaître.</p>
+                        <div class="rule-box border-yellow">
+                            <h3 class="rule-title text-yellow-300">Les terminaisons spéciales</h3>
+                            <ul class="list-disc list-inside text-slate-300">
+                                <li>Noms en -ou : prennent un -s (des clous), sauf 7 exceptions en -x (bijoux, cailloux, choux, genoux, hiboux, joujoux, poux).</li>
+                                <li>Noms en -al : deviennent -aux (des journaux), sauf quelques exceptions (bals, carnavals, festivals...).</li>
+                                <li>Noms en -eu, -au, -eau : prennent un -x (des cheveux, des tuyaux, des bateaux).</li>
+                            </ul>
+                        </div>
+                        <div class="rule-box border-yellow">
+                            <h3 class="rule-title text-yellow-300">Les Noms Composés : la logique avant tout !</h3>
+                            <p class="text-slate-300">On n'accorde que ce qui peut être au pluriel (noms et adjectifs).</p>
+                             <ul class="list-disc list-inside text-slate-300 mt-2">
+                                <li><span class="formula">nom + nom</span> : les deux s'accordent (des choux-fleurs).</li>
+                                <li><span class="formula">verbe + nom</span> : le verbe est invariable (des tire-bouchons).</li>
+                                <li><span class="formula">adjectif + nom</span> : les deux s'accordent (des grands-parents).</li>
+                                 <li><span class="formula">mot invariable + nom</span> : seul le nom s'accorde (des après-midis).</li>
+                            </ul>
+                        </div>
+                         <div class="rule-box border-yellow">
+                            <h3 class="rule-title text-yellow-300">Les Adjectifs de couleur</h3>
+                             <p class="text-slate-300">Les adjectifs de couleur simples s'accordent (des voitures vertes). MAIS, s'ils sont composés (des gilets bleu clair) ou dérivés d'un nom (des chaussures orange), ils sont <span class="font-bold">invariables</span>.</p>
+                        </div>
+                    </div>
+                    <div id="pluriel-quiz" class="tab-panel">
+                        <div class="quiz-question">
+                            <p>1. Quel est le pluriel de "un chef-d'œuvre" ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q1-pluriel" value="a"> des chefs-d'œuvres</label>
+                                <label><input type="radio" name="q1-pluriel" value="b"> des chefs-d'œuvre</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <div class="quiz-question">
+                            <p>2. "Elle porte des robes..."</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q2-pluriel" value="a"> bleu marine</label>
+                                <label><input type="radio" name="q2-pluriel" value="b"> bleues marines</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                         <div class="quiz-question">
+                            <p>3. Quel est le pluriel correct ?</p>
+                            <div class="quiz-options">
+                                <label><input type="radio" name="q3-pluriel" value="a"> des festivals internationals</label>
+                                <label><input type="radio" name="q3-pluriel" value="b"> des festivals internationaux</label>
+                            </div><div class="quiz-feedback"></div>
+                        </div>
+                        <button class="action-button bg-yellow-600 hover:bg-yellow-500" onclick="checkQuiz(this, [{'name': 'q1-pluriel', 'answer': 'b'},{'name': 'q2-pluriel', 'answer': 'a'},{'name': 'q3-pluriel', 'answer': 'b'}])">Vérifier</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center mt-16">
+            <p class="text-slate-400">Mathilde Martine PAISLEY - 🔥Énervyx🔥</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(headerElement) {
+            const content = headerElement.nextElementSibling;
+            const icon = headerElement.querySelector('.icon');
+            const isOpen = content.style.maxHeight;
+            document.querySelectorAll('.infographic-content').forEach(item => {
+                item.style.maxHeight = null;
+                item.classList.remove('open');
+                item.previousElementSibling.querySelector('.icon').classList.remove('open');
+            });
+            if (!isOpen) {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.classList.add('open');
+                icon.classList.add('open');
+            }
+        }
+
+        function showPanel(event, panelId) {
+            const button = event.currentTarget;
+            const cardContent = button.closest('.infographic-content');
+            cardContent.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            cardContent.querySelectorAll('.interactive-tab').forEach(b => {
+                b.classList.remove('active');
+                b.style.backgroundColor = 'var(--bleu-moyen)';
+                b.style.borderColor = 'var(--bleu-moyen)';
+            });
+            document.getElementById(panelId).classList.add('active');
+            button.classList.add('active');
+            const activeColor = {
+                'pp': 'var(--bleu-clair)', 'homo': 'var(--orange)', 'pluriel': 'var(--jaune)'
+            }[panelId.split('-')[0]];
+            button.style.backgroundColor = activeColor;
+            button.style.borderColor = activeColor;
+
+            const content = button.closest('.infographic-content');
+            if(content.style.maxHeight) {
+                 content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+        
+        function checkAtelier(containerId) {
+            const container = document.getElementById(containerId);
+            const inputs = container.querySelectorAll('.atelier-input');
+            inputs.forEach(input => {
+                const feedbackSpan = input.nextElementSibling;
+                const userAnswer = input.value.trim().toLowerCase();
+                const correctAnswer = input.dataset.answer.toLowerCase();
+                
+                if (userAnswer === correctAnswer) {
+                    input.classList.remove('incorrect-answer');
+                    input.classList.add('correct-answer');
+                    feedbackSpan.innerHTML = ' ✔️';
+                    feedbackSpan.className = 'result-feedback correct-answer';
+                } else {
+                    input.classList.remove('correct-answer');
+                    input.classList.add('incorrect-answer');
+                    feedbackSpan.innerHTML = ` ❌ (Correct : ${correctAnswer})`;
+                     feedbackSpan.className = 'result-feedback incorrect-answer';
+                }
+            });
+        }
+
+        function checkQuiz(button, questions) {
+            questions.forEach(q => {
+                const radios = document.getElementsByName(q.name);
+                const feedbackDiv = radios[0].closest('.quiz-question').querySelector('.quiz-feedback');
+                let selectedValue = null;
+                for (const radio of radios) {
+                    if (radio.checked) { selectedValue = radio.value; break; }
+                }
+                
+                if (!selectedValue) {
+                     feedbackDiv.textContent = 'Veuillez sélectionner une réponse.';
+                     feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                     return;
+                }
+
+                if (selectedValue === q.answer) {
+                    feedbackDiv.textContent = 'Correct ! ✨ Très bien !';
+                    feedbackDiv.className = 'quiz-feedback feedback-correct';
+                } else {
+                    feedbackDiv.textContent = 'Incorrect. Relisez bien la règle, vous allez y arriver !';
+                    feedbackDiv.className = 'quiz-feedback feedback-incorrect';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
